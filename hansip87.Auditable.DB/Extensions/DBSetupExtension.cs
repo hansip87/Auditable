@@ -13,7 +13,7 @@ namespace hansip87.Auditable.DB.Extensions
         /// Use IAuditUser to setup user name manually in case the process is a background process or a console application.
         /// </summary>
         /// <param name="services"></param>
-        public static void SetupAuditableDB(this IServiceCollection services)
+        public static void AddAuditable(this IServiceCollection services)
         {
             services.AddScoped<AuditableInterceptor>();
             services.AddScoped<IInterceptor>(sp =>

@@ -1,6 +1,6 @@
 ﻿using hansip87.Auditable.DB.Interfaces;
 using hansip87.Auditable.DB.Services;
-using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace hansip87.Auditable.DB.Extensions
@@ -9,16 +9,25 @@ namespace hansip87.Auditable.DB.Extensions
     {
         /// <summary>
         /// Sets up the auditable database services by adding the AuditableInterceptor to the service collection. 
-        /// Use sp.GetService&lt;IInterceptor&gt;() to get the interceptor instance.
+        /// Use AddAuditable to add the interceptor to the DbContextOptions.
         /// Use IAuditUser to setup user name manually in case the process is a background process or a console application.
         /// </summary>
         /// <param name="services"></param>
-        public static void AddAuditable(this IServiceCollection services)
+        public static void AddAuditableDBCapability(this IServiceCollection services)
         {
             services.AddScoped<AuditableInterceptor>();
-            services.AddScoped<IInterceptor>(sp =>
-                sp.GetRequiredService<AuditableInterceptor>());
             services.AddScoped<IAuditUser, AuditUserService>();
+        }
+
+        /// <summary>
+        /// Call this on DBContext setup to add the AuditableInterceptor to the DbContextOptions.
+        /// </summary>
+        /// <param name="builder"></param>
+        /// <param name="services"></param>
+        /// <returns></returns>
+        public static DbContextOptionsBuilder AddAuditable(this DbContextOptionsBuilder builder,IServiceProvider services)
+        {
+            return builder.AddInterceptors(services.GetRequiredService<AuditableInterceptor>());
         }
     }
 }

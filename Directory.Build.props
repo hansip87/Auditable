@@ -10,6 +10,8 @@
 	<Company>Hari Esok</Company>
 	<PackageLicenseExpression>MIT</PackageLicenseExpression>
 	<RepositoryUrl>https://github.com/hansip87/Auditable</RepositoryUrl>
+	<GenerateDocumentationFile>true</GenerateDocumentationFile>
+	<NoWarn>$(NoWarn);1591</NoWarn>
   </PropertyGroup>
 
 </Project>

@@ -9,13 +9,15 @@ namespace hansip87.Auditable.DB.Extensions
     {
         /// <summary>
         /// Sets up the auditable database services by adding the AuditableInterceptor to the service collection. 
-        /// Use sp.GetService&lt;SaveChangesInterceptor&gt;() to get the interceptor instance.
+        /// Use sp.GetService&lt;IInterceptor&gt;() to get the interceptor instance.
         /// Use IAuditUser to setup user name manually in case the process is a background process or a console application.
         /// </summary>
         /// <param name="services"></param>
         public static void SetupAuditableDB(this IServiceCollection services)
         {
-            services.AddScoped<SaveChangesInterceptor,AuditableInterceptor>();
+            services.AddScoped<AuditableInterceptor>();
+            services.AddScoped<IInterceptor>(sp =>
+                sp.GetRequiredService<AuditableInterceptor>());
             services.AddScoped<IAuditUser, AuditUserService>();
         }
     }
